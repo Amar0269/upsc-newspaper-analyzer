@@ -119,7 +119,8 @@ function UploadSection() {
       // Key must match upload.single("newspaper") on the backend
       formData.append('newspaper', file)
 
-      const response = await fetch('http://localhost:7001/api/analyze/pdf', {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:7001'
+      const response = await fetch(`${API_URL}/api/analyze/pdf`, {
         method: 'POST',
         body: formData,
         // Do NOT set Content-Type manually — browser sets it with the boundary
