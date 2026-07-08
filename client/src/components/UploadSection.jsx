@@ -119,7 +119,7 @@ function UploadSection() {
       // Key must match upload.single("newspaper") on the backend
       formData.append('newspaper', file)
 
-      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:7001'
+      const API_URL = import.meta.env.VITE_API_URL || 'https://upsc-newspaper-analyzer.onrender.com'
       const response = await fetch(`${API_URL}/api/analyze/pdf`, {
         method: 'POST',
         body: formData,
